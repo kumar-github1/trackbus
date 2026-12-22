@@ -16,10 +16,8 @@
           "type": "AIR CONDITIONED"
         },
         "2145KCBDEVNS": {
-          "seat_numbers": [
-            "13UB"
-          ],
-          "seats": 1,
+          "seat_numbers": [],
+          "seats": "Full",
           "time": "21:45",
           "type": "NON AC SLEEPER SEATER"
         },
