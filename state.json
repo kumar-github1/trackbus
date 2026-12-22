@@ -40,7 +40,7 @@
           "type": "AIR CONDITIONED"
         }
       },
-      "format_error_notified": false
+      "format_error_notified": true
     }
   }
 }
