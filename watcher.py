@@ -63,7 +63,7 @@ def config(name, default):
 
 def journey_dates():
     """Comma-separated DD/MM/YYYY dates to watch."""
-    raw = config("JOURNEY_DATES", "09/11/2026,10/11/2026")
+    raw = config("JOURNEY_DATES", "23/12/2026")
     dates = [d.strip() for d in raw.split(",") if d.strip()]
 
     # Validate the configured journey dates.
@@ -75,9 +75,16 @@ def journey_dates():
 
 def route_description():
     return (
-        f"{config('START_PLACE_NAME', 'KARAIKUDI')} -> "
-        f"{config('END_PLACE_NAME', 'CHENNAI-KILAMBAKKAM-KCBT')}"
+        f"{config('START_PLACE_NAME', 'CHENNAI-KILAMBAKKAM-KCBT')} -> "
+        f"{config('END_PLACE_NAME', 'KARAIKUDI')}"
+        f" (departing from {min_departure()})"
     )
+
+
+def min_departure():
+    """Earliest departure to watch, HH:MM in 24-hour time."""
+    value = config("MIN_DEPARTURE_TIME", "18:00")
+    return datetime.strptime(value, "%H:%M").strftime("%H:%M")
 
 
 def current_dates():
@@ -313,17 +320,17 @@ def fetch_buses(journey_date):
     logging.info("Homepage loaded; session established.")
 
     # Configurable journey and locations.
-    start_id = config("START_PLACE_ID", "494")
-    end_id = config("END_PLACE_ID", "1392")
+    start_id = config("START_PLACE_ID", "1392")
+    end_id = config("END_PLACE_ID", "494")
 
-    start_code = config("START_PLACE_CODE", "KDI")
-    end_code = config("END_PLACE_CODE", "KCB")
+    start_code = config("START_PLACE_CODE", "KCB")
+    end_code = config("END_PLACE_CODE", "KDI")
 
-    start_name = config("START_PLACE_NAME", "KARAIKUDI")
-    end_name = config(
-        "END_PLACE_NAME",
+    start_name = config(
+        "START_PLACE_NAME",
         "CHENNAI-KILAMBAKKAM-KCBT"
     )
+    end_name = config("END_PLACE_NAME", "KARAIKUDI")
 
     form = {
         "hiddenStartPlaceID": start_id,
@@ -385,6 +392,13 @@ def fetch_buses(journey_date):
         raise ValueError(
             "No buses parsed. TNSTC page format may have changed."
         )
+
+    # Times are zero-padded HH:MM, so string comparison works.
+    earliest = min_departure()
+    buses = {
+        code: bus for code, bus in buses.items()
+        if bus["time"] >= earliest
+    }
 
     # The search count includes reserved seats; count general ones.
     for bus in buses.values():
@@ -500,7 +514,7 @@ def load_journeys():
 
     # Old format held one date's snapshot at the top level.
     if state.get("baseline_recorded"):
-        return {config("JOURNEY_DATE", "09/11/2026"): state}
+        return {config("JOURNEY_DATE", "23/12/2026"): state}
 
     return {}
 
@@ -508,14 +522,19 @@ def load_journeys():
 def main():
     logging.info("Starting TNSTC watcher.")
 
-    journeys = load_journeys()
+    # Drop snapshots of dates no longer watched (e.g. an old route).
+    dates = journey_dates()
+    journeys = {
+        date: entry for date, entry in load_journeys().items()
+        if date in dates
+    }
 
     baseline_sections = []
     change_sections = []
     error_dates = []
     network_failed = False
 
-    for journey_date in journey_dates():
+    for journey_date in dates:
         entry = journeys.get(journey_date, {})
 
         try:
