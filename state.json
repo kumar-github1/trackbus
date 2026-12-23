@@ -10,8 +10,10 @@
           "type": "ULTRA DELUXE"
         },
         "2100KCBKDIAC": {
-          "seat_numbers": [],
-          "seats": "Full",
+          "seat_numbers": [
+            "26A"
+          ],
+          "seats": 1,
           "time": "21:00",
           "type": "AIR CONDITIONED"
         },
