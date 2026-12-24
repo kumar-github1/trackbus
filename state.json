@@ -1,43 +1,34 @@
 {
   "journeys": {
-    "23/12/2026": {
+    "27/12/2026": {
       "baseline_recorded": true,
       "buses": {
-        "2000KCBDEV": {
+        "1630RAMKCBAB": {
+          "seat_numbers": [
+            "4W",
+            "5A"
+          ],
+          "seats": 2,
+          "time": "19:15",
+          "type": "AC SLEEPER SEATER"
+        },
+        "1900KDIKCBNS": {
           "seat_numbers": [],
           "seats": "Full",
-          "time": "20:00",
+          "time": "19:00",
+          "type": "NON AC SLEEPER SEATER"
+        },
+        "2030KDIKCBAC": {
+          "seat_numbers": [],
+          "seats": "Full",
+          "time": "20:30",
+          "type": "AIR CONDITIONED"
+        },
+        "2045DEVKCB": {
+          "seat_numbers": [],
+          "seats": "Full",
+          "time": "21:15",
           "type": "ULTRA DELUXE"
-        },
-        "2100KCBKDIAC": {
-          "seat_numbers": [],
-          "seats": "Full",
-          "time": "21:00",
-          "type": "AIR CONDITIONED"
-        },
-        "2145KCBDEVNS": {
-          "seat_numbers": [],
-          "seats": "Full",
-          "time": "21:45",
-          "type": "NON AC SLEEPER SEATER"
-        },
-        "2200KCBKDIAC": {
-          "seat_numbers": [],
-          "seats": "Full",
-          "time": "22:00",
-          "type": "AIR CONDITIONED"
-        },
-        "2230KCBKDINS": {
-          "seat_numbers": [],
-          "seats": "Full",
-          "time": "22:30",
-          "type": "NON AC SLEEPER SEATER"
-        },
-        "2245KCBKDIAC": {
-          "seat_numbers": [],
-          "seats": "Full",
-          "time": "22:45",
-          "type": "AIR CONDITIONED"
         }
       },
       "format_error_notified": false
