@@ -63,7 +63,7 @@ def config(name, default):
 
 def journey_dates():
     """Comma-separated DD/MM/YYYY dates to watch."""
-    raw = config("JOURNEY_DATES", "23/12/2026")
+    raw = config("JOURNEY_DATES", "27/12/2026")
     dates = [d.strip() for d in raw.split(",") if d.strip()]
 
     # Validate the configured journey dates.
@@ -75,15 +75,15 @@ def journey_dates():
 
 def route_description():
     return (
-        f"{config('START_PLACE_NAME', 'CHENNAI-KILAMBAKKAM-KCBT')} -> "
-        f"{config('END_PLACE_NAME', 'KARAIKUDI')}"
+        f"{config('START_PLACE_NAME', 'KARAIKUDI')} -> "
+        f"{config('END_PLACE_NAME', 'CHENNAI-KILAMBAKKAM-KCBT')}"
         f" (departing from {min_departure()})"
     )
 
 
 def min_departure():
     """Earliest departure to watch, HH:MM in 24-hour time."""
-    value = config("MIN_DEPARTURE_TIME", "18:00")
+    value = config("MIN_DEPARTURE_TIME", "00:00")
     return datetime.strptime(value, "%H:%M").strftime("%H:%M")
 
 
@@ -320,17 +320,17 @@ def fetch_buses(journey_date):
     logging.info("Homepage loaded; session established.")
 
     # Configurable journey and locations.
-    start_id = config("START_PLACE_ID", "1392")
-    end_id = config("END_PLACE_ID", "494")
+    start_id = config("START_PLACE_ID", "494")
+    end_id = config("END_PLACE_ID", "1392")
 
-    start_code = config("START_PLACE_CODE", "KCB")
-    end_code = config("END_PLACE_CODE", "KDI")
+    start_code = config("START_PLACE_CODE", "KDI")
+    end_code = config("END_PLACE_CODE", "KCB")
 
-    start_name = config(
-        "START_PLACE_NAME",
+    start_name = config("START_PLACE_NAME", "KARAIKUDI")
+    end_name = config(
+        "END_PLACE_NAME",
         "CHENNAI-KILAMBAKKAM-KCBT"
     )
-    end_name = config("END_PLACE_NAME", "KARAIKUDI")
 
     form = {
         "hiddenStartPlaceID": start_id,
@@ -514,7 +514,7 @@ def load_journeys():
 
     # Old format held one date's snapshot at the top level.
     if state.get("baseline_recorded"):
-        return {config("JOURNEY_DATE", "23/12/2026"): state}
+        return {config("JOURNEY_DATE", "27/12/2026"): state}
 
     return {}
 
