@@ -4,10 +4,8 @@
       "baseline_recorded": true,
       "buses": {
         "1630RAMKCBAB": {
-          "seat_numbers": [
-            "5A"
-          ],
-          "seats": 1,
+          "seat_numbers": [],
+          "seats": "Full",
           "time": "19:15",
           "type": "AC SLEEPER SEATER"
         },
