@@ -5,9 +5,10 @@
       "buses": {
         "1630RAMKCBAB": {
           "seat_numbers": [
-            "5A"
+            "5A",
+            "23A"
           ],
-          "seats": 1,
+          "seats": 2,
           "time": "19:15",
           "type": "AC SLEEPER SEATER"
         },
