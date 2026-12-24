@@ -83,7 +83,7 @@ def route_description():
 
 def min_departure():
     """Earliest departure to watch, HH:MM in 24-hour time."""
-    value = config("MIN_DEPARTURE_TIME", "00:00")
+    value = config("MIN_DEPARTURE_TIME", "18:00")
     return datetime.strptime(value, "%H:%M").strftime("%H:%M")
 
 

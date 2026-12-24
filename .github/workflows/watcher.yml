@@ -52,7 +52,7 @@ jobs:
           END_PLACE_NAME: ${{ vars.END_PLACE_NAME || 'CHENNAI-KILAMBAKKAM-KCBT' }}
 
           # Only buses departing at or after this time (HH:MM, 24-hour).
-          MIN_DEPARTURE_TIME: ${{ vars.MIN_DEPARTURE_TIME || '00:00' }}
+          MIN_DEPARTURE_TIME: ${{ vars.MIN_DEPARTURE_TIME || '18:00' }}
 
         run: python watcher.py
 
